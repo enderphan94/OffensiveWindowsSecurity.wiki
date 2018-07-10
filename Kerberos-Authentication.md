@@ -1,6 +1,3 @@
-Welcome to the OffensiveWindowsSecurity wiki!
-
-# Kerberos Authentication
 You can configure Kerberos Authentication for Windows through Active Directory or MIT Kerberos.
 
 ## Active Directory
