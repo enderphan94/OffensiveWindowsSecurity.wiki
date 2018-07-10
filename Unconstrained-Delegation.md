@@ -41,7 +41,7 @@ We should have proper monitoring solution for privileged users on what actions t
 
 Starting with Windows 8 and Server 2012, event ID 4624 now specifies the impersonation type that was created when a user logs on.
 
-Van Loc Phan > Unconstrained Delegation > Event.PNG
+![Alt text](https://github.com/enderphan94/OffensiveWindowsSecurity/blob/master/images/Event.PNG)
 
 Here's an example of Event ID 4624 triggered in the back-end server after the delegation occurred
 
