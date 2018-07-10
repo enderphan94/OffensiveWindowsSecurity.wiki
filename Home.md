@@ -1,9 +1,9 @@
 Welcome to the OffensiveWindowsSecurity wiki!
 
-
+# Kerberos Authentication
 You can configure Kerberos Authentication for Windows through Active Directory or MIT Kerberos.
 
-Active Directory
+## Active Directory
 The MapR ODBC Driver for Impala supports Active Directory Kerberos on Windows. Before you can use Active Directory Kerberos on Windows, the following prerequisites must be met:
 
 MIT Kerberos is not installed on the client Windows machine.
