@@ -5,7 +5,7 @@ Delegation (aka impersonation or Kerberos double-hop) is the act of an applicati
 
 Unconstrained Kerberos delegation gives a service to the ability impersonate you to any other service it likes. Suppose you have an IIS website, and its application pool account is configured with unconstrained delegation. The site also has Windows Authentication enabled, allowing native Kerberos authentication. It uses a SQL server backend for business data. You, with your Domain Admin account, browse to this website and authenticate to it. The website, using unconstrained delegation can now get a service ticket from a DC to the SQL service, and do so in your name.
 
-Van Loc Phan > Unconstrained Delegation > delegation_forwarded_tgt.png
+![Alt text](https://github.com/enderphan94/OffensiveWindowsSecurity/blob/master/images/delegation_forwarded_tgt.png)
 
 As shown in preceding figure, you can easily see step 10, Service 1 makes a request to Service 2 by a KRB_AP_REQ, acting as the user. Because the TGT ticket was stored in memory and thus it no longer asks user make any authentication again, it just personates as an authenticated user by having a TGT ticket.
 
@@ -15,7 +15,7 @@ There are several attacks against delegation that can be perpetrated. Once you t
 
 With unconstrained delegation you need to trust the application to do the right thing. But perhaps it won't. Remember that you logged on as Domain Admin? The site can create a ticket to whatever service it likes, as you, a Domain Admin. It could go to a DC, and change the Enterprise Admin group. It could get the hash of the krbtgt account. Or, it might download an interesting file from the HR department.
 
-Van Loc Phan > Unconstrained Delegation > unconstr.png
+![Alt text](https://github.com/enderphan94/OffensiveWindowsSecurity/blob/master/images/unconstr.png)
 
 # What is constrained delegation?
 The constrained delegation extension allows a service to obtain service tickets (under the delegated user's identity) to a restricted list of other services running on specific servers on the network after it has been presented with a service ticket, which may be a service ticket obtained through protocol transition.
@@ -27,7 +27,7 @@ Constrained delegation lets you limit the back-end services for which a front-en
 
 To enforce constrained delegation, Active Directory maintains a list of the SPNs of the instances of services to which a service running under a specific account is allowed to delegate, that is, to obtain service tickets that can be used for constrained delegation. This list of SPNs is stored in the new Active Directory ms-DS-Allowed-to-Delegate-to attribute of computer and user accounts on computers that are running Windows Server 2008. When a Windows Server 2008 KDC processes a service ticket request by using the constrained delegation extension, the KDC verifies that the SPN of the target service is included in the list of SPNs in the ms-DS-Allowed-to-Delegate-to attribute.
 
-Van Loc Phan > Unconstrained Delegation > Constrained.png
+![Alt text](https://github.com/enderphan94/OffensiveWindowsSecurity/blob/master/images/Constrained.png)
 
 # Why is unconstrained delegation an issue in win10?
 According to MS documents regarding Windows Defender Credential Guard in Win10. When you enable Windows Defender Credential Guard, you can no longer use Kerberos unconstrained delegation or DES encryption. Unconstrained delegation could allow attackers to extract Kerberos keys from the isolated LSA process. Use constrained or resource-based Kerberos delegation instead.
