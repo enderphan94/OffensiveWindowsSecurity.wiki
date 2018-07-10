@@ -59,3 +59,8 @@ In practice this conversion may not be so easy. The application may simply not w
 
 For each account that you want to protect, open its properties in ADU&C, and set the checkbox "Account is sensitive and cannot be delegated". This simply blocks all delegation scenarios.
 Add the accounts that you want to protect to the group "Protected Users". This groups blocks its members from using Kerberos delegation, blocks NTLM, forces AES, disables cached logon, and more. 
+
+Readmore:
+https://www.blackhat.com/docs/asia-17/materials/asia-17-Hart-Delegate-To-The-Top-Abusing-Kerberos-For-Arbitrary-Impersonations-And-RCE-wp.pdf
+https://blog.stealthbits.com/unconstrained-delegation-permissions/
+https://msdn.microsoft.com/en-us/library/cc246072.aspx
