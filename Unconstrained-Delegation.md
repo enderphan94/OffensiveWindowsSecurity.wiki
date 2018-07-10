@@ -1,7 +1,7 @@
 # What is unconstrained delegation and its security risks?
 Delegation (aka impersonation or Kerberos double-hop) is the act of an application or service getting Kerberos tickets to gain access to resources on a remote machine on behalf of a different user. The identity that is trusted for that delegation is the service account that is running the application. In a typical scenario, the impersonating account would be a service account assigned to a web application or the computer account of a web server. The impersonated account would be a user account requiring access to resources (e.g. data in an SQL database) via a web application. In this scenario, SQL server would be accessed by the impersonating (service account) account, however access would be under the context of the impersonated (user) account.
 
-Van Loc Phan > Unconstrained Delegation > Untitled Diagram.png
+![Alt text](https://github.com/enderphan94/OffensiveWindowsSecurity/blob/master/images/Untitled%20Diagram.png)
 
 Unconstrained Kerberos delegation gives a service to the ability impersonate you to any other service it likes. Suppose you have an IIS website, and its application pool account is configured with unconstrained delegation. The site also has Windows Authentication enabled, allowing native Kerberos authentication. It uses a SQL server backend for business data. You, with your Domain Admin account, browse to this website and authenticate to it. The website, using unconstrained delegation can now get a service ticket from a DC to the SQL service, and do so in your name.
 
